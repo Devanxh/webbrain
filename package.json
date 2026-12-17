@@ -1,0 +1,159 @@
+{
+  "name": "webbrain",
+  "version": "0.2.0",
+  "description": "One API for in-browser AI. Uses Chrome's built-in AI (Prompt, Summarizer, Translator, Rewriter) when available, falls back to WebLLM, then to your server.",
+  "keywords": [
+    "ai-fallback",
+    "built-in-ai",
+    "chrome-ai",
+    "fallback",
+    "gemini-nano",
+    "llm",
+    "local-first",
+    "on-device",
+    "prompt-api",
+    "react",
+    "react-hook",
+    "rewriter",
+    "structured-output",
+    "summarizer",
+    "translator",
+    "webgpu",
+    "webllm"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./webllm": {
+      "import": {
+        "types": "./dist/webllm.d.ts",
+        "default": "./dist/webllm.js"
+      },
+      "require": {
+        "types": "./dist/webllm.d.cts",
+        "default": "./dist/webllm.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup && tsup --config tsup.react.config.ts",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "node scripts/check-release.mjs && npm run verify",
+    "playground": "vite examples/playground --config examples/playground/vite.config.ts",
+    "playground:build": "vite build examples/playground --config examples/playground/vite.config.ts --outDir ../../.playground-dist --emptyOutDir",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:package": "publint && attw --pack . --profile node16 --ignore-rules cjs-resolves-to-esm",
+    "size": "size-limit",
+    "verify": "npm run typecheck && npm run format:check && npm test && npm run build && npm run check:package && npm run size && npm run check:docs && npm run docs:build"
+  },
+  "peerDependencies": {
+    "@mlc-ai/web-llm": ">=0.2.70",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@mlc-ai/web-llm": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@mlc-ai/web-llm": "^0.2.89",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.1",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "size-limit": "^14.3.0",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.1",
+    "vitepress": "^1.6.4",
+    "vitest": "^5.1.2"
+  },
+  "homepage": "https://Devanxh.github.io/webbrain/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Devanxh/webbrain.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Devanxh/webbrain/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "size-limit": [
+    {
+      "name": "webbrain (core)",
+      "path": "dist/index.js",
+      "limit": "7 kB",
+      "gzip": true
+    },
+    {
+      "name": "webbrain/react",
+      "path": "dist/react.js",
+      "limit": "3 kB",
+      "gzip": true,
+      "ignore": [
+        "react"
+      ]
+    },
+    {
+      "name": "webbrain/webllm (without web-llm)",
+      "path": "dist/webllm.js",
+      "limit": "3 kB",
+      "gzip": true,
+      "ignore": [
+        "@mlc-ai/web-llm"
+      ]
+    }
+  ]
+}

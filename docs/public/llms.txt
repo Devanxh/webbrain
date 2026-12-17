@@ -1,0 +1,14 @@
+# webbrain
+
+> One API for in-browser AI. Uses Chrome's built-in AI (Prompt, Summarizer, Translator, Rewriter) when available, falls back to WebLLM (WebGPU), then to an OpenAI-compatible server. ~5 KB gzipped, zero dependencies, TypeScript, React hooks, structured output.
+
+## Docs
+- [Getting started](/webbrain/guide/getting-started)
+- [How it works](/webbrain/guide/how-it-works)
+- [Tasks](/webbrain/guide/tasks)
+- [Structured output](/webbrain/guide/structured-output)
+- [Model downloads](/webbrain/guide/model-downloads)
+- [Privacy and localOnly](/webbrain/guide/privacy)
+- [React](/webbrain/guide/react)
+- [API reference](/webbrain/api/create-ai)
+- [Troubleshooting](/webbrain/guide/troubleshooting)

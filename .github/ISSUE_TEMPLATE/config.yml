@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://Devanxh.github.io/webbrain/
+    about: Guides, API reference and troubleshooting.
+  - name: Security vulnerability
+    url: https://github.com/Devanxh/webbrain/security/advisories/new
+    about: Please report security issues privately, not in a public issue.

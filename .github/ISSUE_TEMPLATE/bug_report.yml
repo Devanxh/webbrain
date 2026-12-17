@@ -1,0 +1,51 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Code or a link (StackBlitz, repo). The smaller the better.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `console.table(await ai.status())`
+      description: Tells us which tiers your browser could use.
+      render: text
+  - type: textarea
+    id: error
+    attributes:
+      label: Full error message
+      description: For a `NoBackendError`, paste the whole message; it lists every tier.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: webbrain version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 148 on macOS 15
+    validations:
+      required: true
+  - type: dropdown
+    id: tiers
+    attributes:
+      label: Tiers configured
+      multiple: true
+      options: [chrome, webllm, server, custom backend]

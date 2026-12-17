@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>webbrain playground</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --b: color-mix(in srgb, currentColor 18%, transparent);
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      body {
+        max-width: 760px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      h1 {
+        font-size: 1.3rem;
+        margin: 0 0 0.25rem;
+      }
+      p.sub {
+        margin: 0 0 1.25rem;
+        opacity: 0.7;
+      }
+      fieldset {
+        border: 1px solid var(--b);
+        border-radius: 8px;
+        margin: 0 0 1rem;
+        padding: 0.75rem 1rem;
+      }
+      legend {
+        padding: 0 0.4rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.25rem 0.5rem;
+        border-bottom: 1px solid var(--b);
+      }
+      td.available {
+        color: #0a7d36;
+      }
+      td.unavailable {
+        opacity: 0.45;
+      }
+      td.downloadable,
+      td.downloading {
+        color: #a15c00;
+      }
+      textarea,
+      input,
+      select {
+        width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+        padding: 0.5rem;
+        border: 1px solid var(--b);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+      }
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .row {
+        display: flex;
+        gap: 0.5rem;
+        margin: 0.5rem 0;
+        align-items: center;
+      }
+      .row > * {
+        flex: 1;
+      }
+      .row > button,
+      .row > label {
+        flex: none;
+      }
+      button {
+        font: inherit;
+        padding: 0.45rem 0.9rem;
+        border-radius: 6px;
+        border: 1px solid var(--b);
+        background: color-mix(in srgb, currentColor 8%, transparent);
+        color: inherit;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #1a56db;
+        border-color: #1a56db;
+        color: #fff;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      #out {
+        white-space: pre-wrap;
+        min-height: 4rem;
+        padding: 0.75rem;
+        border: 1px solid var(--b);
+        border-radius: 8px;
+      }
+      #badge {
+        display: inline-block;
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+        border: 1px solid var(--b);
+      }
+      #badge.local {
+        color: #0a7d36;
+        border-color: currentColor;
+      }
+      #badge.remote {
+        color: #a15c00;
+        border-color: currentColor;
+      }
+      progress {
+        width: 100%;
+      }
+      .hide {
+        display: none;
+      }
+      code {
+        font-size: 0.85em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>webbrain playground</h1>
+    <p class="sub">Chrome built-in AI → WebLLM → your server. One call, first usable tier wins.</p>
+
+    <fieldset>
+      <legend>Tiers</legend>
+      <table id="status">
+        <tr>
+          <td>Probing…</td>
+        </tr>
+      </table>
+      <div class="row">
+        <button id="warm">Download on-device model</button>
+        <button id="refresh">Refresh</button>
+      </div>
+      <progress id="progress" class="hide" max="1" value="0"></progress>
+      <small id="progress-text"></small>
+    </fieldset>
+
+    <fieldset>
+      <legend>Config</legend>
+      <div class="row">
+        <label><input type="checkbox" id="webllm" style="width: auto" /> WebLLM tier (~1.6&nbsp;GB, opt-in)</label>
+        <label><input type="checkbox" id="local" style="width: auto" /> localOnly</label>
+      </div>
+      <input id="server" placeholder="Optional server URL, e.g. http://localhost:11434/v1/chat/completions" />
+      <input id="model" placeholder="Server model name (e.g. llama3.2)" style="margin-top: 0.5rem" />
+    </fieldset>
+
+    <fieldset>
+      <legend>Try it</legend>
+      <div class="row">
+        <select id="task">
+          <option>prompt</option>
+          <option>summarize</option>
+          <option>rewrite</option>
+          <option>translate</option>
+          <option value="extract">extract (JSON)</option>
+        </select>
+        <input id="to" value="es" placeholder="translate to (BCP-47)" />
+      </div>
+      <textarea id="input">
+Isolated Web Apps are signed, bundled web apps with a strict CSP that run in their own origin. They can use powerful APIs like Direct Sockets while keeping the integrity guarantees of a packaged app.</textarea>
+      <div class="row"><button class="primary" id="run">Run</button><button id="stop" disabled>Stop</button></div>
+      <div id="out"></div>
+      <span id="badge" class="hide"></span>
+    </fieldset>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
