@@ -115,6 +115,13 @@
     "vitepress": "^1.6.4",
     "vitest": "^5.1.2"
   },
+  "overrides": {
+    "@docsearch/react": {
+      "@types/react": "$@types/react",
+      "react": "$react",
+      "react-dom": "$react-dom"
+    }
+  },
   "homepage": "https://Devanxh.github.io/webbrain/",
   "repository": {
     "type": "git",
