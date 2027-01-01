@@ -13,7 +13,7 @@ npm install
 npm test
 ```
 
-Node 18 or newer is required. The CI runs on Node 20, 22 and 24.
+Node 22 or newer is required for development. The CI runs on Node 22 and 24.
 
 ## Useful commands
 
